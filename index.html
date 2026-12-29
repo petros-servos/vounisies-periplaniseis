@@ -486,6 +486,7 @@
   .welcome-names .welcome-name-btn:nth-child(4){ animation-delay: 1.75s; }
   .welcome-names .welcome-name-btn:nth-child(5){ animation-delay: 1.9s; }
   .welcome-names .welcome-name-btn:nth-child(6){ animation-delay: 2.05s; }
+  .welcome-names .welcome-name-btn:nth-child(7){ animation-delay: 2.2s; grid-column:1 / -1; justify-self:center; width:calc(50% - 6px); }
   .welcome-name-btn:hover{
     background:#f5efe1;
     transform: translateY(-3px) scale(1.03);
@@ -1873,6 +1874,7 @@
       <button type="button" class="welcome-name-btn" data-name="Άρτεμις - Ντιάνα">Άρτεμις - Ντιάνα</button>
       <button type="button" class="welcome-name-btn" data-name="Σοφία">Σοφία</button>
       <button type="button" class="welcome-name-btn" data-name="Εύη">Εύη</button>
+      <button type="button" class="welcome-name-btn" data-name="Γιώτα">Γιώτα</button>
     </div>
   </div>
 </div>
@@ -1919,6 +1921,7 @@
       <option value="Άρτεμις - Ντιάνα">Άρτεμις - Ντιάνα</option>
       <option value="Σοφία">Σοφία</option>
       <option value="Εύη">Εύη</option>
+      <option value="Γιώτα">Γιώτα</option>
     </select>
     <input type="text" id="nameModalOther" placeholder="Το όνομά σας" style="display:none;">
     <div class="modal-actions">
@@ -1988,6 +1991,7 @@
             <option value="Άρτεμις - Ντιάνα">Άρτεμις - Ντιάνα</option>
             <option value="Σοφία">Σοφία</option>
             <option value="Εύη">Εύη</option>
+            <option value="Γιώτα">Γιώτα</option>
           </select>
           <input type="text" id="fWhoOther" placeholder="Το όνομά σας" style="display:none; margin-top:6px;">
         </div>
@@ -2453,6 +2457,7 @@
             <option value="Άρτεμις - Ντιάνα">Άρτεμις - Ντιάνα</option>
             <option value="Σοφία">Σοφία</option>
             <option value="Εύη">Εύη</option>
+            <option value="Γιώτα">Γιώτα</option>
           </select>
           <input type="text" id="eWhoOther" placeholder="Όνομα" style="display:none; margin-top:6px;">
         </div>
@@ -2590,6 +2595,7 @@
           <option value="Άρτεμις - Ντιάνα">Άρτεμις - Ντιάνα</option>
           <option value="Σοφία">Σοφία</option>
           <option value="Εύη">Εύη</option>
+          <option value="Γιώτα">Γιώτα</option>
         </select>
       </div>
     </div>
@@ -2653,7 +2659,7 @@ const API_URL = SUPABASE_URL; // διατηρείται ως flag "είμαστ�
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 /* ====================================================================== */
 
-const KNOWN_MEMBERS_ = ['Πέτρος', 'Κυριάκος', 'Ελένη', 'Άρτεμις - Ντιάνα', 'Σοφία', 'Εύη'];
+const KNOWN_MEMBERS_ = ['Πέτρος', 'Κυριάκος', 'Ελένη', 'Άρτεμις - Ντιάνα', 'Σοφία', 'Εύη', 'Γιώτα'];
 const DURATION_DAYS_MAP_ = { 'Ημερήσιο': 1, 'Διήμερο': 2, 'Τριήμερο': 3 };
 
 function resolveDaysForSave_(data){
@@ -4165,6 +4171,7 @@ const CHAT_NAME_COLORS_ = {
   'Άρτεμις - Ντιάνα': '#c2448f',
   'Σοφία': '#8a5cd6',
   'Εύη': '#c9a227',
+  'Γιώτα': '#1f9aa8',
 };
 function colorForName_(name){
   const fixed = CHAT_NAME_COLORS_[(name || '').trim()];
@@ -4538,7 +4545,7 @@ function openEditModal(id){
     eDays.style.display = 'none';
   }
 
-  const knownNames = ['Πέτρος','Κυριάκος','Ελένη','Άρτεμις - Ντιάνα','Σοφία'];
+  const knownNames = ['Πέτρος','Κυριάκος','Ελένη','Άρτεμις - Ντιάνα','Σοφία','Εύη','Γιώτα'];
   const currentWho = r['Όνομα'] || '';
   if (knownNames.includes(currentWho)){
     eWhoSelect.value = currentWho;
